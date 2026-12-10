@@ -22,9 +22,14 @@
       "path": ".coding-box/rules.md",
       "paths": [
         "src/**",
-        "migrations/**"
+        "migrations/**",
+        "package.json",
+        "package-lock.json",
+        "tsconfig.json",
+        "vitest.config.ts",
+        "wrangler.toml"
       ],
-      "description": "Cloudflare Worker layout, offline tsc/vitest checks, and protected configs for divine-crossposter."
+      "description": "Cloudflare Worker layout, offline tsc/vitest checks, and auth/crypto boundaries for divine-crossposter."
     }
   ],
   "protectedTestPaths": [
@@ -33,6 +38,10 @@
     "tsconfig.json",
     "vitest.config.ts",
     "wrangler.toml",
-    "migrations/**"
+    "migrations/**",
+    "src/auth/test-helpers.ts",
+    "src/db/test-helpers.ts",
+    "src/test-env.d.ts",
+    "src/**/*.test.ts"
   ]
 }
