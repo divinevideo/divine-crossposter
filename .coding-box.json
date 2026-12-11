@@ -1,0 +1,47 @@
+{
+  "stack": "node",
+  "instance": "standard-4",
+  "setup": [
+    "npm ci --ignore-scripts"
+  ],
+  "checks": [
+    {
+      "name": "typecheck",
+      "command": "tsc --noEmit",
+      "timeoutMs": 120000
+    },
+    {
+      "name": "unit",
+      "command": "HOME=\"$TMPDIR\" XDG_CONFIG_HOME=\"$TMPDIR\" npx vitest run --no-file-parallelism --testTimeout=30000",
+      "kind": "unit",
+      "timeoutMs": 300000
+    }
+  ],
+  "rules": [
+    {
+      "path": ".coding-box/rules.md",
+      "paths": [
+        "src/**",
+        "migrations/**",
+        "package.json",
+        "package-lock.json",
+        "tsconfig.json",
+        "vitest.config.ts",
+        "wrangler.toml"
+      ],
+      "description": "Cloudflare Worker layout, offline tsc/vitest checks, and auth/crypto boundaries for divine-crossposter."
+    }
+  ],
+  "protectedTestPaths": [
+    "package.json",
+    "package-lock.json",
+    "tsconfig.json",
+    "vitest.config.ts",
+    "wrangler.toml",
+    "migrations/**",
+    "src/auth/test-helpers.ts",
+    "src/db/test-helpers.ts",
+    "src/test-env.d.ts",
+    "src/**/*.test.ts"
+  ]
+}
