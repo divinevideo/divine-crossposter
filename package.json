@@ -8,19 +8,22 @@
     "dev": "wrangler dev",
     "dev:scheduled": "wrangler dev --test-scheduled",
     "deploy": "node -e \"console.error('Deployment retired: use divinevideo/divine-connections'); process.exit(1)\" --",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.worker.json",
     "test": "vitest",
     "test:once": "vitest run"
   },
+  "engines": {
+    "node": ">=22.19.0"
+  },
   "dependencies": {
-    "@noble/curves": "^2.4.0",
-    "hono": "^4.10.6"
+    "@noble/curves": "^2.5.1",
+    "hono": "^4.13.27"
   },
   "devDependencies": {
     "@cloudflare/vitest-pool-workers": "^0.8.0",
     "@cloudflare/workers-types": "^4.20251115.0",
     "typescript": "^5.7.0",
     "vitest": "^3.0.0",
-    "wrangler": "^4.0.0"
+    "wrangler": "^4.176.0"
   }
 }
