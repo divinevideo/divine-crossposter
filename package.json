@@ -8,7 +8,7 @@
     "dev": "wrangler dev",
     "dev:scheduled": "wrangler dev --test-scheduled",
     "deploy": "node -e \"console.error('Deployment retired: use divinevideo/divine-connections'); process.exit(1)\" --",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.worker.json",
     "test": "vitest",
     "test:once": "vitest run"
   },

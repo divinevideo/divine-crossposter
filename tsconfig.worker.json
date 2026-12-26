@@ -1,0 +1,10 @@
+// ABOUTME: Typechecks the Worker source that ships, with Worker types only and no test files.
+// ABOUTME: Test files import vitest, whose vite types pull in Node.js globals for the whole program.
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["@cloudflare/workers-types"]
+  },
+  "include": ["src/**/*.ts", "typecheck/no-node-globals.ts"],
+  "exclude": ["src/**/*.test.ts", "src/**/test-helpers.ts", "src/test-env.d.ts"]
+}
