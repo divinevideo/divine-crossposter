@@ -12,6 +12,9 @@
     "test": "vitest",
     "test:once": "vitest run"
   },
+  "engines": {
+    "node": ">=22.19.0"
+  },
   "dependencies": {
     "@noble/curves": "^2.5.1",
     "hono": "^4.13.27"

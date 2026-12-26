@@ -34,6 +34,8 @@ D1 is the source of truth for connection state, preferences, idempotent job crea
 
 ## Getting started
 
+Requires Node.js 22.19.0 or later. Wrangler exits on older versions, so `npm run dev` and local D1 migrations fail before they start. CI runs Node 24.
+
 Install dependencies:
 
 ```bash
