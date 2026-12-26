@@ -14,6 +14,11 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+      # 0.13.0+ needs vitest 4 and drops the /config entry point that
+      # vitest.config.ts imports; the package was also renamed to
+      # @cloudflare/vitest-plugin. Moving past it is a deliberate migration.
+      - dependency-name: "@cloudflare/vitest-pool-workers"
+        versions: [">=0.13.0"]
     groups:
       minor-and-patch:
         applies-to: version-updates
